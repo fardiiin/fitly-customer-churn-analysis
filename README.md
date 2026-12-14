@@ -1,39 +1,35 @@
-# Fit.ly | Where should the retention team start?
+# Fit.ly Tech | Customer churn analysis and retention strategy
 
-**[Fardin Islam Mahin](https://fardinmahin.me/) · DataCamp Data Analyst certification project · Python and pandas**
+**[Open the analysis notebook](notebook.ipynb)** · [Fardin Islam Mahin](https://fardinmahin.me/) · DataCamp Data Analyst Professional practical exam
 
-I investigated cancellation patterns at Fit.ly, a fictional fitness platform. My recommendation is to **audit slow support cases before changing the service target**. Among paid accounts that contacted support, 61 of 70 with average resolution times above 12 hours had a cancellation flag. Only 7 of 199 in the faster group did.
+Which customers were most likely to have a cancellation flag, and what should Fit.ly’s Product and Customer Support teams test next quarter?
 
-![Cancellation flags among support users. Above 12 hours versus at most 12 hours, the shares were 90.8% versus 3.9% across all plans and 87.1% versus 3.5% on paid plans.](reports/support.svg)
+I validated 16 columns across three datasets and combined 918 support tickets and 445 activity events into one record per account. I aggregated tickets and activity separately before joining them so customers with multiple records in both tables would count only once.
 
-**[Read the decision brief](reports/brief.md)** · [Inspect the counts](data/summary.csv) · [Review the Python analysis](src/summarize.py)
+## What I found
 
-## What the figures mean
+**114 of 400 accounts (28.5%)** had a cancellation flag. The remaining 286 had a blank status. I treated those as unflagged. Without cancellation dates or confirmed active status, the snapshot cannot establish a monthly churn rate.
 
-Of 400 accounts, 114 were marked Y and 286 had a blank status. I counted blanks as unflagged, without assuming those customers were still active. The **28.5%** figure describes this snapshot. Calculating monthly churn would require cancellation dates and a starting population of active subscribers.
+| Comparison | Share with a cancellation flag |
+| --- | --- |
+| Average ticket resolution time among customers who contacted support | Over 12 hours **90.8%** (99/109) vs. 12 hours or less **3.9%** (10/258) |
+| Recorded activity | No events **53.9%** (83/154) vs. at least one event **12.6%** (31/246) |
+| Subscription plan | Free **41.0%** (43/105) vs. paid **24.1%** (71/295) |
 
-| Question | What I found | What I would check next |
-| --- | --- | --- |
-| Does the plan mix matter? | 43/105 Free accounts (41.0%) and 71/295 paid accounts (24.1%) were flagged. | Separate free account closures from paid subscription losses. |
-| Does engagement matter? | 83/154 accounts without recorded events (53.9%) and 31/246 with events (12.6%) were flagged. | Verify tracking coverage and whether events occurred before cancellation. |
-| Could inactivity alone explain the support gap? | Even among accounts with recorded activity, 28/36 in the slower group were flagged, compared with 1/185 in the faster group. | Check whether cancellation requests themselves take longer to resolve. |
+## What I recommended
 
-## How I built the comparison
+- Audit slow tickets and pilot earlier escalation. The data cannot establish whether delays preceded cancellation.
+- Check event tracking, then test a guided first workout for new customers.
+- Track free account closures separately from paid cancellations. Record signup and cancellation dates to measure retention over time.
 
-I summarized 918 tickets and 445 activity events separately before joining them to 400 unique accounts. An account with three tickets and two events would otherwise produce six rows. Each account contributes once to each applicable comparison. The 33 accounts without tickets remain in the plan and activity results.
+## Reading and running the notebook
 
-## Reproduce the results
+The [notebook](notebook.ipynb) contains my submitted analysis, including the validation checks, six charts, KPI definitions and proposed 12-week plan. Three instruction cells from the exam template are omitted. All code and saved outputs are unchanged.
 
-From the repository root, run `python src/review.py` with Python 3.12. It checks the group totals, prints percentages and rebuilds the chart from the published counts using only the standard library. Each comparison reuses accounts, so summing across comparisons would double-count them.
+To rerun it, install the dependencies with `python -m pip install -r requirements.txt`, then run `jupyter lab notebook.ipynb`. Place authorized copies of the following DataCamp files beside the notebook for a local run.
 
-The assessment files are excluded. To rebuild the counts with authorized local copies, place the three original CSVs in `data/raw/` with the prefix `da_fitly_` and suffixes `account_info.csv`, `customer_support.csv` and `user_activity.csv`. Run these commands in a virtual environment.
+- `da_fitly_account_info.csv`
+- `da_fitly_customer_support.csv`
+- `da_fitly_user_activity.csv`
 
-```sh
-python -m pip install -r requirements.txt
-python src/summarize.py
-python src/review.py
-```
-
-## Project credit
-
-I completed this case study as part of my DataCamp Data Analyst certification work. I used AI assistance for analysis code, verification and presentation. This portfolio edition adds a paid-account comparison and checks how the results change with different time thresholds.
+The original loader also tries DataCamp’s hosted files if local copies are missing. The raw CSVs are excluded from this repository.
