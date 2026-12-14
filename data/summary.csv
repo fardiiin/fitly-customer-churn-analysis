@@ -1,0 +1,21 @@
+comparison,segment,flagged,accounts
+Plan,Basic,28,118
+Plan,Enterprise,24,92
+Plan,Free,43,105
+Plan,Pro,19,85
+Events,0,83,154
+Events,1,24,112
+Events,2,5,86
+Events,3+,2,48
+Activity and support,None / <=12h,9,73
+Activity and support,None / >12h,71,73
+Activity and support,Recorded / <=12h,1,185
+Activity and support,Recorded / >12h,28,36
+Paid support,<=12h,7,199
+Paid support,>12h,61,70
+Support 8h,<=8h,1,194
+Support 8h,>8h,108,173
+Support 12h,<=12h,10,258
+Support 12h,>12h,99,109
+Support 16h,<=16h,30,288
+Support 16h,>16h,79,79

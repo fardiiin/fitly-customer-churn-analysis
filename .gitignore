@@ -224,3 +224,4 @@ __marimo__/
 # Keep original and intermediate datasets private
 /data/raw/
 /data/processed/
+da_fitly_*.csv
