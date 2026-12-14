@@ -1,6 +1,8 @@
 # Fit.ly Tech | Customer churn analysis and retention strategy
 
-**[Open the analysis notebook](notebook.ipynb)** · [Fardin Islam Mahin](https://fardinmahin.me/) · DataCamp Data Analyst Professional practical exam
+**[Download the nine-slide PowerPoint](Fitly_Leadership_Churn_Presentation.pptx?raw=true)** · [Open the analysis notebook](notebook.ipynb)
+
+[Fardin Islam Mahin](https://fardinmahin.me/) · Completed as part of an assessment.
 
 Which customers were most likely to have a cancellation flag, and what should Fit.ly’s Product and Customer Support teams test next quarter?
 
@@ -24,12 +26,12 @@ I validated 16 columns across three datasets and combined 918 support tickets an
 
 ## Reading and running the notebook
 
-The [notebook](notebook.ipynb) contains my submitted analysis, including the validation checks, six charts, KPI definitions and proposed 12-week plan. Three instruction cells from the exam template are omitted. All code and saved outputs are unchanged.
+The notebook includes the validation checks, six charts, KPI definitions and proposed 12-week plan. The presentation summarizes the findings for senior leadership.
 
-To rerun it, install the dependencies with `python -m pip install -r requirements.txt`, then run `jupyter lab notebook.ipynb`. Place authorized copies of the following DataCamp files beside the notebook for a local run.
+To rerun it, install the dependencies with `python -m pip install -r requirements.txt`, then run `jupyter lab notebook.ipynb`. Place authorized copies of the following CSV files beside the notebook for a local run.
 
 - `da_fitly_account_info.csv`
 - `da_fitly_customer_support.csv`
 - `da_fitly_user_activity.csv`
 
-The original loader also tries DataCamp’s hosted files if local copies are missing. The raw CSVs are excluded from this repository.
+The notebook reads local files only. The raw CSVs are excluded from this repository.
